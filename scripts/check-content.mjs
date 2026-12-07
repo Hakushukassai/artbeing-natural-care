@@ -67,10 +67,10 @@ assert.equal(new Set(imageHashes).size, withPhoto.length, "Product photos are no
 assert.equal(data.normalizeQuery("ﾍﾅ"), data.normalizeQuery("ヘナ"));
 assert.equal(data.normalizeQuery("いんでぃご"), data.normalizeQuery("インディゴ"));
 assert.equal(data.normalizeQuery("ＦＢ"), data.normalizeQuery("fb"));
-assert.equal(data.catalogProducts.length, 55, "Every product has its own tile");
-assert.equal(new Set(data.catalogProducts.map((p) => p.id)).size, 55, "Stable, unique tile IDs");
+assert.equal(data.catalogProducts.length, 57, "Every product has its own tile");
+assert.equal(new Set(data.catalogProducts.map((p) => p.id)).size, 57, "Stable, unique tile IDs");
 assert.equal(data.filterProducts({ brand: "maharani" }).length, 32);
-assert.equal(data.filterProducts({ brand: "atharva" }).length, 23);
+assert.equal(data.filterProducts({ brand: "atharva" }).length, 25);
 assert.deepEqual(
   data.filterProducts({ query: "マハラニ　ヘアケア　ｆｂ" }).map((p) => p.item.name),
   ["マハラニ ヘアケアオイル FB"],
@@ -122,9 +122,9 @@ if (siteUrl) {
       assert.equal((html.match(/class="hair-swatch"/g) || []).length, 6, `${path}: hair color swatches`);
     }
     const expectedTiles = {
-      "/products": 55,
+      "/products": 57,
       "/products/maharani": 32,
-      "/products/atharva": 23,
+      "/products/atharva": 25,
     }[path];
     if (expectedTiles !== undefined) {
       assert.equal(
@@ -136,7 +136,7 @@ if (siteUrl) {
       const tiles = [...html.matchAll(/<article class="product-tile"[\s\S]*?<\/article>/g)];
       // 仮置きの商品(写真準備中)は写真が無いので除く
       const photoTiles = tiles.filter(([tile]) => !tile.includes("product-photo-pending"));
-      assert.equal(tiles.length - photoTiles.length, path === "/products/maharani" ? 0 : 3);
+      assert.equal(tiles.length - photoTiles.length, path === "/products/maharani" ? 0 : 5);
       assert.equal(
         new Set(photoTiles.map(([tile]) => tile.match(/<img[^>]+src="([^"]+)"/)?.[1])).size,
         photoTiles.length,

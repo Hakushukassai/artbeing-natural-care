@@ -632,6 +632,33 @@ export const atharva: Brand = {
         },
       ],
     },
+    {
+      id: "tool",
+      ja: "ツール",
+      lead: "アタルバのオイルやクリームと一緒に使う道具です。",
+      categories: [
+        {
+          id: "tool-bowl",
+          ja: "カンシャボウル",
+          intro: "足裏のマッサージ（パーダアビヤンガ）で、ギーのクリームをじっくり塗り込むインドの道具です。",
+          image: pointCareImg,
+          accent: "text-terracotta",
+          bg: "bg-terracotta-soft/20",
+          items: [
+            {
+              name: "カンシャボウル 小",
+              desc: "ご自身の足裏や細かい所に向いた小サイズです。足裏に「フットマッサージグルタ」を塗り、ボウルでじっくり塗り込んで使います。",
+              pending: true,
+            },
+            {
+              name: "カンシャボウル 大",
+              desc: "広い面に向いた大サイズです。足裏に「フットマッサージグルタ」を塗り、ボウルでじっくり塗り込むようにお使いいただけます。",
+              pending: true,
+            },
+          ],
+        },
+      ],
+    },
   ],
 };
 
