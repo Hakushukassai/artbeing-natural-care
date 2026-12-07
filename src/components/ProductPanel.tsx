@@ -116,11 +116,15 @@ function ProductPanelBody({ product }: { product: CatalogProduct }) {
         )}
       </p>
       <div className="product-focus-photo">
-        <ProductPhoto
-          src={item.image ?? category.image}
-          alt={`${item.name}の商品写真`}
-          variant="detail"
-        />
+        {item.pending ? (
+          <span className="product-photo-pending">写真準備中</span>
+        ) : (
+          <ProductPhoto
+            src={item.image ?? category.image}
+            alt={`${item.name}の商品写真`}
+            variant="detail"
+          />
+        )}
       </div>
       <SheetDescription className="product-focus-description">{item.desc}</SheetDescription>
       {detail && (

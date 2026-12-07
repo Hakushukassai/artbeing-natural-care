@@ -3144,3 +3144,1000 @@
     padding-block: 20px;
   }
 }
+
+/* ───────── 2026-12-07 トップの組み直し ─────────
+   段の構成を変えた。最初の画面は濃い赤紫の地に見出しと写真、次に髪の写真と色見本、2ブランドの大きな入口、段違いの用途、産地。
+   書体は Zen Kaku Gothic New の1種類のまま(2026-11-22 の決めごと)。縦書きと明朝は、幅や高さで崩れたのでやめた。
+   大きさは画面の高さに頼らず、写真の縦横比と中身で決める(低い画面や間の幅で切れないように) */
+:root {
+  --section-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --hero-overhang: clamp(2rem, 1rem + 3vw, 4.5rem);
+}
+
+/* 最初の画面 */
+.top-hero {
+  background: var(--plum-deep);
+  color: #fff;
+}
+.top-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+  padding-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.top-hero-copy {
+  display: block;
+  padding-bottom: var(--hero-overhang);
+}
+.top-hero-copy h1 {
+  /* 1行12字が、どの幅でも列に収まる大きさ */
+  font-size: clamp(1.5rem, 0.6rem + 1.9vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.top-hero-copy h1 span {
+  display: block;
+}
+.top-hero-copy p {
+  max-width: 26em;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: #ecd9e3;
+  text-wrap: pretty;
+}
+.top-hero-inner .top-hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 47% 50%;
+  /* 写真を下の段へはみ出させる */
+  margin-bottom: calc(-1 * var(--hero-overhang));
+  position: relative;
+  z-index: 1;
+}
+
+/* 段の見出し */
+.quiet-heading {
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.quiet-heading h2,
+.home-colors-intro h2 {
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.quiet-link {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 髪の写真と色見本 */
+.home-colors,
+.top-hero + .home-colors {
+  margin-top: 0;
+  padding: calc(var(--section-gap) + var(--hero-overhang)) 0 var(--section-gap);
+  background: var(--page, #fff);
+}
+.home-colors-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+/* 元の写真は 900x752。それより大きく表示しない */
+.home-colors-hair {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 62% 40%;
+  justify-self: end;
+}
+.home-colors-main {
+  container-type: inline-size;
+}
+.home-colors-intro {
+  display: flex;
+  justify-content: space-between;
+  /* 狭い幅では、リンクを見出しの下の行に送る */
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+.home-colors-intro p {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+}
+/* 色見本の写真は 100x125 と小さいので、元の大きさのまま並べる。写真そのものは動かさない */
+.hair-swatches {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.75rem 0.5rem;
+}
+.hair-swatches button {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+.hair-swatches button:hover,
+.hair-swatches button:focus-visible {
+  transform: none;
+  box-shadow: none;
+}
+.hair-swatch {
+  width: 5rem;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.25s var(--ease);
+}
+.hair-swatches button:hover .hair-swatch,
+.hair-swatches button:focus-visible .hair-swatch {
+  outline-color: var(--primary);
+}
+.hair-swatch-name {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hair-swatch-product {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+.hair-swatches button:hover .hair-swatch-name,
+.hair-swatches button:focus-visible .hair-swatch-name {
+  color: var(--primary);
+}
+/* 段の幅が狭いときは3列にして、色の名前が隣と重ならないようにする */
+@container (max-width: 38rem) {
+  .hair-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 2ブランドの入口: 画面の幅を半分ずつ */
+.brand-gates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-gate {
+  position: relative;
+  display: grid;
+  aspect-ratio: 4 / 3;
+  max-height: 34rem;
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+}
+.brand-gate-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.brand-gate-body {
+  align-self: end;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 0.4rem + 1vw, 1.5rem);
+  margin: clamp(0.75rem, 0.4rem + 1.2vw, 2rem);
+  padding: 1rem clamp(1rem, 0.6rem + 1vw, 1.75rem);
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: color 0.25s var(--ease);
+}
+.brand-gate-body img {
+  width: auto;
+  height: clamp(2.25rem, 1.6rem + 1.4vw, 3.25rem);
+}
+.brand-gate-body svg {
+  transition: transform 0.3s var(--ease);
+}
+.brand-gate:hover .brand-gate-body svg {
+  transform: translateX(6px);
+}
+.brand-gate.maharani:hover .brand-gate-body,
+.brand-gate.maharani:focus-visible .brand-gate-body {
+  color: var(--primary);
+}
+.brand-gate.atharva:hover .brand-gate-body,
+.brand-gate.atharva:focus-visible .brand-gate-body {
+  color: var(--leaf);
+}
+
+/* 用途: 4枚を同じ高さにそろえて並べる(2026-12-07。段違いはほかの段と並べ方の考え方が違って浮いていたのでやめた) */
+.home-cares {
+  padding-top: 0;
+  margin-top: var(--section-gap);
+  padding-bottom: 0;
+}
+.home-care-row {
+  gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.75rem);
+}
+.care-tile .home-care-label {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* 産地 */
+.home-origin {
+  margin-top: var(--section-gap);
+}
+
+@media (max-width: 900px) {
+  .top-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0;
+    padding-top: 0;
+  }
+  .top-hero-inner .top-hero-photo {
+    order: -1;
+    aspect-ratio: 3 / 2;
+    margin-bottom: 0;
+  }
+  .top-hero-copy {
+    width: min(1280px, calc(100% - 40px));
+    margin-inline: auto;
+    padding-block: 2.25rem 2.75rem;
+  }
+  .home-colors,
+  .top-hero + .home-colors {
+    padding-top: var(--section-gap);
+  }
+  .home-colors-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-colors-hair {
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    justify-self: stretch;
+  }
+  .brand-gates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brand-gate {
+    aspect-ratio: 3 / 2;
+  }
+}
+@media (max-width: 760px) {
+  .home-care-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-gate {
+    aspect-ratio: 5 / 4;
+  }
+  .brand-gate-body {
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-gate-body svg,
+  .hair-swatch {
+    transition: none;
+  }
+}
+/* 見出しの側は縮めない。入らない幅では、リンクのほうが次の行へ回る */
+.home-colors-intro > div {
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+
+/* ───────── 2026-12-07 自分で全部の幅を見て直した点 ───────── */
+/* 最初の画面の説明: 列の幅まで使い、1〜2字だけの行を作らない */
+.top-hero-copy p {
+  max-width: none;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+/* 髪の写真は左の端を上の段の見出しにそろえる */
+.home-colors-inner {
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+}
+.home-colors-hair {
+  justify-self: start;
+}
+/* 2ブランドの写真は元が 750x441。切り取らず、元より大きく表示しないよう本文の幅の中に2枚並べる */
+.brand-gates {
+  width: min(1280px, calc(100% - 40px));
+  margin-inline: auto;
+  gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.75rem);
+}
+.brand-gate {
+  aspect-ratio: 750 / 441;
+  max-height: none;
+}
+/* 工程の番号も、ほかの字と同じ太さにする(細い字を混ぜない) */
+.origin-step-number {
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+/* 畑の写真は前に出しすぎない(2026-10-08 の決めごと) */
+.origin-lead img {
+  aspect-ratio: 16 / 5;
+}
+@media (max-width: 900px) {
+  .top-hero-copy h1 {
+    /* 幅 320 でも2行目の12字が1行に収まる */
+    font-size: clamp(1.25rem, 6.4vw, 1.75rem);
+  }
+  .home-colors-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-colors-hair {
+    justify-self: stretch;
+  }
+  .brand-gates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-gate {
+    aspect-ratio: 750 / 441;
+  }
+}
+@media (max-width: 760px) {
+  .brand-gates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 2列のときは段違いをやめる(行がずれて見えるだけになるため) */
+  .home-cares {
+    padding-bottom: 0;
+  }
+  .home-care-row {
+    row-gap: 2rem;
+  }
+  .home-care-row > :nth-child(even) {
+    translate: none;
+  }
+  .origin-lead img {
+    aspect-ratio: 2 / 1;
+  }
+  .origin-step-number {
+    font-size: 1rem;
+  }
+}
+
+/* ───────── 2026-12-07 ブランドのページのバナー ─────────
+   商品の一覧だけだったページの先頭に、写真を画面いっぱいに敷いたバナーを置く。
+   写真は無地の背景で余白のあるもの(Drive の元データから書き出した 2400px)を選び、
+   余白にロゴとコピーを直接置く。色を重ねる処理はしない。
+   高さは最小の高さで決め、文が増えたらバナーのほうが伸びる(文が切れない) */
+.brand-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(26rem, 42.86vw, 44rem);
+  overflow: clip;
+  background: #e6e4e2;
+}
+.brand-banner-photo {
+  position: absolute;
+  inset: 0;
+  /* 色の重ね(::before は -1)より下に置く */
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+/* マハラニは人が写真の中ほどにいるので、写真を少し大きくして左へ寄せ、右に余白を作る */
+.brand-banner.maharani .brand-banner-photo {
+  inset: 0 0 0 -25%;
+  width: 125%;
+  /* 画像の幅を 100% までにする全体の指定を外す(外さないと写真が途中で切れて境界線が出る) */
+  max-width: none;
+  object-position: 50% 12%;
+}
+/* アタルバは瓶と手が写真の右半分にあるので、写真を少し大きくして右へ寄せ、コピーの字を少し小さくする */
+.brand-banner.atharva .brand-banner-photo {
+  width: 126%;
+  max-width: none;
+  object-position: 50% 58%;
+}
+.brand-banner.atharva .brand-banner-catch {
+  font-size: clamp(1.5rem, 0.8rem + 2.1vw, 2.75rem);
+  letter-spacing: 0.04em;
+}
+/* 文字の側だけ、写真を明るい色へなだらかに溶かす。境界線は作らず、濃い色の文字を読みやすくする */
+.brand-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(247 245 242 / 0.9) 0%,
+    rgb(247 245 242 / 0.78) 30%,
+    rgb(247 245 242 / 0) 58%
+  );
+}
+.brand-banner.maharani::before {
+  background: linear-gradient(
+    270deg,
+    rgb(247 245 242 / 0.9) 0%,
+    rgb(247 245 242 / 0.78) 32%,
+    rgb(247 245 242 / 0) 60%
+  );
+}
+/* アタルバは背景が中くらいの灰色で、濃い色の文字が沈む。文字の側を暗くなじませて、文字とロゴを白にする */
+.brand-banner.atharva::before {
+  background: linear-gradient(
+    90deg,
+    rgb(18 16 14 / 0.66) 0%,
+    rgb(18 16 14 / 0.54) 28%,
+    rgb(18 16 14 / 0.26) 48%,
+    rgb(18 16 14 / 0) 70%
+  );
+}
+.brand-banner.atharva .brand-banner-copy {
+  color: #fff;
+}
+.brand-banner.atharva h1 img {
+  filter: brightness(0) invert(1);
+}
+.brand-banner-copy {
+  /* 端を、下の一覧(本文の幅)にそろえる */
+  padding-inline: max(56px, calc((100vw - 1280px) / 2));
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+}
+.brand-banner.maharani .brand-banner-copy {
+  justify-self: end;
+}
+.brand-banner h1 img {
+  display: block;
+  width: auto;
+  height: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+}
+.brand-banner.atharva h1 img {
+  height: clamp(2.5rem, 1.4rem + 3vw, 4.5rem);
+}
+.brand-banner-catch {
+  margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.75rem);
+  /* サイトのほかの見出しと同じ書体のまま、太さだけ中くらいにする(2026-12-07。太字は写真の上で硬く、明朝体はここだけ浮いて見えたため) */
+  font-size: clamp(1.625rem, 0.9rem + 2.5vw, 3.125rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+}
+.brand-banner-catch span {
+  display: block;
+  white-space: nowrap;
+}
+.brand-banner-sub {
+  margin-top: 1rem;
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+/* アタルバは添える1行が指にかかるので、短く折り返す */
+.brand-banner.atharva .brand-banner-sub {
+  max-width: 19em;
+  word-break: auto-phrase;
+}
+.brand-crumbs {
+  margin-bottom: clamp(0.5rem, 0.2rem + 1vw, 1.5rem);
+}
+/* 幅が狭いときは、写真を上に全部見せて、文は下に置く */
+@media (max-width: 900px) {
+  .brand-banner {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+  .brand-banner::before,
+  .brand-banner.atharva::before,
+  .brand-banner.maharani::before {
+    content: none;
+  }
+  .brand-banner.atharva .brand-banner-copy {
+    color: inherit;
+  }
+  .brand-banner.atharva h1 img {
+    filter: none;
+  }
+  .brand-banner-photo,
+  .brand-banner.atharva .brand-banner-photo,
+  .brand-banner.maharani .brand-banner-photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-position: 50% 50%;
+  }
+  .brand-banner-copy,
+  .brand-banner.maharani .brand-banner-copy {
+    padding: 1.75rem 20px 0.5rem;
+    /* 新しい Chrome では justify-self がブロックの箱にも当たるので、戻しておく */
+    justify-self: auto;
+  }
+}
+
+/* ───────── 2026-12-07 アタルバのページの LP の段 ─────────
+   バナーと商品の一覧の間に、導入・アタルバ社の背景・一日のケアを置く。情報は載せすぎない */
+.lp-intro,
+.lp-day,
+.lp-lineup {
+  margin-top: var(--section-gap);
+}
+.lp-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+.lp-intro img,
+.lp-story img {
+  width: 100%;
+  height: auto;
+}
+.lp-intro h2,
+.lp-story h2,
+.lp-day h2,
+.lp-lineup h2 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.lp-intro p {
+  /* 本文の中の空行を、段落の区切りとして見せる */
+  white-space: pre-line;
+}
+.lp-intro p,
+.lp-lineup p {
+  margin-top: 1.25rem;
+  line-height: 2.1;
+  word-break: auto-phrase;
+}
+.lp-story {
+  margin-top: var(--section-gap);
+  padding-block: var(--section-gap);
+  background: #f3f1ee;
+}
+.lp-story-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+.lp-story dl {
+  margin: 2rem 0 0;
+}
+.lp-story dl > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.lp-story dt {
+  font-weight: 700;
+  color: var(--leaf);
+}
+.lp-story dd {
+  margin: 0.375rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  word-break: auto-phrase;
+}
+.lp-day ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-day li img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.lp-day h3 {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.lp-day li p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  word-break: auto-phrase;
+}
+.lp-lineup {
+  margin-bottom: 2.5rem;
+}
+.lp-lineup p {
+  margin-top: 0.5rem;
+}
+.brand-note {
+  margin-bottom: 2rem;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+@media (max-width: 900px) {
+  .lp-intro,
+  .lp-story-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-story-inner img {
+    order: -1;
+  }
+}
+@media (max-width: 760px) {
+  .lp-day ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* ───────── 2026-12-07 写真がまだ無い商品の仮置き ───────── */
+.product-photo-pending {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #f3f1ee;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+/* ───────── 2026-12-07 はじめての方へ：「商品を選ぶ」を写真の3枚にする ─────────
+   文字だけの行のリストだったのを、ブランドのページの段と同じ、写真と短い見出しの並びにする */
+.guide-first {
+  display: block;
+}
+.guide-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  margin-top: 2rem;
+}
+.guide-choices > a,
+.guide-choices > a:first-child {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.guide-choices > a:hover {
+  background: none;
+  padding-inline: 0;
+}
+.guide-choices > a > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+.guide-choices > a:hover > img {
+  opacity: 0.88;
+}
+.guide-choices > a > div {
+  margin-top: 1rem;
+}
+.guide-choices > a > svg {
+  display: none;
+}
+@media (max-width: 760px) {
+  .guide-choices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .guide-choices > a,
+  .guide-choices > a:first-child {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+  .guide-choices > a > img {
+    aspect-ratio: 1 / 1;
+  }
+  .guide-choices > a > div {
+    margin-top: 0;
+  }
+}
+
+/* ───────── 2026-12-07 ブランドの入口(トップ・私たちについて) ─────────
+   写真の中には何も重ねず、写真の下の、前はブランド名の文字があった場所にロゴを置く */
+.brand-entrys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-brands {
+  margin-top: var(--section-gap);
+}
+.brand-entry {
+  display: block;
+}
+.brand-entry-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 750 / 441;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+.brand-entry:hover .brand-entry-photo {
+  opacity: 0.9;
+}
+.brand-entry-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.brand-entry-body > img {
+  width: auto;
+  height: clamp(2.75rem, 2rem + 2vw, 4rem);
+}
+.brand-entry.atharva .brand-entry-body > img {
+  height: clamp(2rem, 1.5rem + 1.4vw, 2.875rem);
+}
+.brand-entry-body > span {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.brand-entry-body > svg {
+  transition: translate 0.2s;
+}
+.brand-entry:hover .brand-entry-body > svg {
+  translate: 4px 0;
+}
+@media (max-width: 760px) {
+  .brand-entrys {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+  .brand-entry-body {
+    margin-top: 1rem;
+  }
+}
+
+/* ───────── 2026-12-07 トップをブランドのページの調子にそろえる ─────────
+   最初の画面はブランドのページと同じバナー。人物の写真は、顔が途中で切れない切り方にする。ロゴは大きく見せる */
+.brand-banner.home .brand-banner-catch {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 0.8rem + 2vw, 2.75rem);
+  letter-spacing: 0.04em;
+}
+.brand-banner.home .brand-banner-sub {
+  max-width: 21em;
+  margin-top: 1.5rem;
+  word-break: auto-phrase;
+}
+.brand-banner.home .brand-banner-photo {
+  object-position: 50% 30%;
+}
+.brand-banner.home + .home-colors {
+  padding-top: var(--section-gap);
+}
+/* 色の段の写真: 頭から毛先までを縦長で見せる */
+.home-colors-hair {
+  aspect-ratio: 5 / 6;
+  object-position: 50% 30%;
+}
+/* 産地の段も濃い赤紫をやめて、ブランドのページの淡い地にする */
+.home-origin {
+  background: #f3f1ee;
+  color: inherit;
+}
+.home-origin .quiet-heading h2,
+.home-origin .quiet-link,
+.home-origin .origin-steps p,
+.home-origin .origin-step-number {
+  color: inherit;
+}
+/* ロゴ: バナーと入口で大きく見せる */
+.brand-banner h1 img {
+  height: clamp(4.5rem, 2.5rem + 5.5vw, 9rem);
+}
+.brand-banner.atharva h1 img {
+  height: clamp(3.25rem, 1.8rem + 4vw, 6.25rem);
+}
+.brand-entry-body > img {
+  height: clamp(4rem, 2.6rem + 3.6vw, 6.5rem);
+}
+.brand-entry.atharva .brand-entry-body > img {
+  height: clamp(2.75rem, 1.9rem + 2.4vw, 4.5rem);
+}
+@media (max-width: 900px) {
+  .home-colors-hair {
+    aspect-ratio: 1 / 1;
+    object-position: 50% 12%;
+  }
+  /* アタルバの写真は上の端に口元だけが写るので、狭い幅では上を切って手元とクリームだけを見せる */
+  .brand-banner.atharva .brand-banner-photo {
+    aspect-ratio: 2 / 1;
+    object-position: 50% 100%;
+  }
+}
+/* トップの写真は横に送れるスライド(scroll-snap)。文字は左に置き、その側だけ暗くなじませて白にする */
+.home-slides {
+  position: relative;
+}
+.home-slides-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  aspect-ratio: 3 / 2;
+}
+.home-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.home-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-slides-controls,
+.home-slides-markers {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+/* 矢印は写真の左右の端に置き、マウスを載せたときとキーボードで選んだときだけ見せる。
+   指で操作する端末では出さない(横になぞって送れる) */
+.home-slides-controls {
+  inset: 0;
+  justify-content: space-between;
+  padding-inline: 1.25rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.brand-banner.home:hover .home-slides-controls,
+.home-slides-controls:focus-within {
+  opacity: 1;
+}
+@media (hover: none) {
+  .brand-banner.home:hover .home-slides-controls {
+    opacity: 0;
+  }
+}
+.home-slides-controls button {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: #2a2523;
+  touch-action: manipulation;
+  transition: background 0.2s;
+}
+.home-slides-controls button:hover {
+  background: #fff;
+}
+.home-slides-markers {
+  left: 20px;
+  bottom: 1.5rem;
+  gap: 0.25rem;
+}
+/* 点は小さく見せ、押せる範囲は 24px とる。今の1枚は色だけでなく長さでも示す */
+.home-slides-markers button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  touch-action: manipulation;
+}
+.home-slides-markers button::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.6);
+  transition: width 0.25s, background 0.25s;
+}
+.home-slides-markers button[aria-current="true"] {
+  width: 2.25rem;
+}
+.home-slides-markers button[aria-current="true"]::before {
+  width: 1.75rem;
+  background: #fff;
+}
+.home-slides :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #2a2523;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-slides-markers button::before,
+  .home-slides-controls,
+  .home-slides-controls button {
+    transition: none;
+  }
+}
+@media (min-width: 901px) {
+  .home-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .home-slides-track {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  /* 写真を指やマウスで送れるよう、上に重なる色と文字はポインターを通す */
+  .brand-banner.home .brand-banner-copy {
+    pointer-events: none;
+  }
+  /* 暗いグラデーションは写真のすぐ上・矢印と点の下に重ねる(矢印まで暗くならないように) */
+  .brand-banner.home::before {
+    content: none;
+  }
+  .home-slides::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgb(18 16 14 / 0.64) 0%,
+      rgb(18 16 14 / 0.52) 30%,
+      rgb(18 16 14 / 0.22) 50%,
+      rgb(18 16 14 / 0) 68%
+    );
+  }
+  .brand-banner.home .brand-banner-copy {
+    color: #fff;
+  }
+  .home-slides-markers {
+    left: max(52px, calc((100vw - 1280px) / 2 - 4px));
+    bottom: 1.75rem;
+  }
+}
+/* 狭い幅の入口は、ロゴと矢印を1行に置き、説明はその下の行に送る(説明が1字だけ折り返さないように) */
+@media (max-width: 760px) {
+  .brand-entry-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.75rem;
+  }
+  .brand-entry-body > img {
+    justify-self: start;
+  }
+  .brand-entry-body > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

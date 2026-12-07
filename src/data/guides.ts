@@ -1,17 +1,18 @@
 // 公式サイトの使い方のページに掲載している写真。透かしや文字のない部分を切り出したもの
-import hennaMix from "@/assets/real/henna-mix.jpg";
-import hennaApply from "@/assets/real/henna-apply.jpg";
-import hennaWait from "@/assets/real/henna-wait.jpg";
+// 手順の写真は Drive の撮影データから書き出したもの(2026-12-07)。ヘナのすすぎだけは合う写真が無く、公式サイトの写真のまま
+import hennaMix from "@/assets/photo/maharani-paste-1600.webp";
+import hennaApply from "@/assets/photo/guide-henna-apply-1600.webp";
+import hennaWait from "@/assets/photo/guide-henna-wait-1600.webp";
 import hennaRinse from "@/assets/real/henna-rinse.jpg";
-import indigoHennaFirst from "@/assets/real/indigo-henna-first.jpg";
-import indigoApply from "@/assets/real/indigo-apply.jpg";
-import indigoResult from "@/assets/real/indigo-result.jpg";
-import shampooMix from "@/assets/real/shampoo-mix.jpg";
-import shampooApply from "@/assets/real/shampoo-apply.jpg";
-import shampooFinish from "@/assets/real/shampoo-finish.jpg";
-import oilSesame from "@/assets/real/oil-sesame.jpg";
-import oilSpoon from "@/assets/real/oil-spoon.jpg";
-import oilMassage from "@/assets/real/oil-massage.jpg";
+import indigoHennaFirst from "@/assets/photo/guide-indigo-first-1600.webp";
+import indigoApply from "@/assets/photo/guide-indigo-mix-1600.webp";
+import indigoResult from "@/assets/photo/guide-indigo-result-1600.webp";
+import shampooMix from "@/assets/photo/guide-shampoo-mix-1600.webp";
+import shampooApply from "@/assets/photo/guide-shampoo-apply-1600.webp";
+import shampooFinish from "@/assets/photo/guide-shampoo-finish-1600.webp";
+import oilSesame from "@/assets/photo/guide-oil-bottle-1600.webp";
+import oilSpoon from "@/assets/photo/guide-oil-palm-1600.webp";
+import oilMassage from "@/assets/photo/guide-oil-massage-1600.webp";
 export const guides = [
   {
     id: "henna",

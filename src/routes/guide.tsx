@@ -10,6 +10,9 @@ import { catalogProducts, displayProductName } from "@/data/catalog";
 import { guides } from "@/data/guides";
 import { hairColors } from "@/data/hair-colors";
 import { pageMeta, site } from "@/data/site";
+import dyePhoto from "@/assets/photo/maharani-dye-500.webp";
+import washPhoto from "@/assets/photo/maharani-wash-500.webp";
+import oilPhoto from "@/assets/photo/atharva-day-500.webp";
 export const Route = createFileRoute("/guide")({
   component: Guide,
   head: () =>
@@ -35,24 +38,28 @@ function Guide() {
             {[
               {
                 title: "白髪を植物で染めたい",
-                sub: "ヘナ・インディゴ・ヘアカラー",
+                sub: "ヘナ・インディゴ・ハーブカラー",
+                photo: dyePhoto,
                 to: "/products/maharani" as const,
                 hash: "color",
               },
               {
                 title: "ハーブで髪を洗いたい",
                 sub: "ハーブシャンプー・洗髪粉",
+                photo: washPhoto,
                 to: "/products/maharani" as const,
                 hash: "nocolor",
               },
               {
                 title: "髪や肌にうるおいが欲しい",
                 sub: "アタルバのオイル・クリーム",
+                photo: oilPhoto,
                 to: "/products/atharva" as const,
                 hash: "collection",
               },
             ].map((c) => (
               <Link key={c.title} to={c.to} hash={c.hash}>
+                <img src={c.photo} alt="" width={500} height={500} />
                 <div>
                   <h3>{c.title}</h3>
                   <p>{c.sub}</p>

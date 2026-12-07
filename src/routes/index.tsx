@@ -2,13 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BrandPair } from "@/components/BrandPair";
+import { HomeHero } from "@/components/HomeHero";
 import { Reveal } from "@/components/Reveal";
 import { useOpenProduct } from "@/components/ProductPanel";
 import { hairColors } from "@/data/hair-colors";
 import { catalogProducts, displayProductName } from "@/data/catalog";
 import { pageMeta } from "@/data/site";
-import hero2400 from "@/assets/photo/hero-herbal-color-2400.webp";
-import hero1200 from "@/assets/photo/hero-herbal-color-1200.webp";
 import careDye from "@/assets/photo/care-dye-1200.webp";
 import careDyeSmall from "@/assets/photo/care-dye-600.webp";
 import careWash from "@/assets/photo/care-wash-1200.webp";
@@ -17,13 +17,12 @@ import careHead from "@/assets/photo/care-head-1200.webp";
 import careHeadSmall from "@/assets/photo/care-head-600.webp";
 import careSkin from "@/assets/photo/care-skin-1200.webp";
 import careSkinSmall from "@/assets/photo/care-skin-600.webp";
-import maharaniLogo from "@/assets/logo/maharani.svg";
-import atharvaLogo from "@/assets/logo/atharva.webp";
-import fieldImage from "@/assets/origin/field.jpg";
 import farmImage from "@/assets/origin/farm.jpg";
 import buyingImage from "@/assets/origin/buying.jpg";
 import stoneMillImage from "@/assets/origin/stone-mill.jpg";
 import dyeTestImage from "@/assets/origin/dye-test.jpg";
+import hairImage from "@/assets/photo/home-hair-1200.webp";
+import hairImageSmall from "@/assets/photo/home-hair-600.webp";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -52,7 +51,7 @@ const cares = [
     alt: "原料のハーブの上に置いたハーブシャンプー香る髪の袋",
   },
   {
-    label: "髪・頭皮のケア",
+    label: "髪と頭皮のケア",
     to: "/products/atharva",
     hash: "head",
     image: careHead,
@@ -70,10 +69,10 @@ const cares = [
 ] as const;
 // 公式サイトに掲載している産地と製造の写真。順番どおりに並べる
 const origin = [
-  { image: farmImage, width: 800, height: 636, text: "契約農園で、農薬を使わずに育てる" },
-  { image: buyingImage, width: 700, height: 467, text: "現地で葉を確かめて買い付ける" },
-  { image: stoneMillImage, width: 700, height: 637, text: "石臼でゆっくり挽いて粉にする" },
-  { image: dyeTestImage, width: 700, height: 330, text: "髪の束を染めて、色の出方を確かめる" },
+  { image: farmImage, width: 800, height: 636, text: "契約農園で農薬を使わずに育てます。" },
+  { image: buyingImage, width: 700, height: 467, text: "現地で葉を確かめて買い付けます。" },
+  { image: stoneMillImage, width: 700, height: 637, text: "石臼でゆっくり挽いて粉にします。" },
+  { image: dyeTestImage, width: 700, height: 330, text: "髪の束を染めて色の出方を確かめます。" },
 ];
 const colorProducts = hairColors.map((color) => ({
   color,
@@ -85,44 +84,11 @@ function Home() {
     <>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <section className="top-hero" aria-labelledby="home-title">
-          {/* 最初の画面は人を置かず商品を主役にする(2026-10-08 の決めごと)。5色の袋から下の仕上がりの色へつなぐ */}
-          <img
-            className="top-hero-photo"
-            src={hero2400}
-            srcSet={`${hero1200} 1200w, ${hero2400} 2400w`}
-            sizes="100vw"
-            alt="ヘナの葉の上に並べたハーバルカラー5色の袋"
-            width={2400}
-            height={1600}
-            fetchPriority="high"
-          />
-          <div className="top-intro shell">
-            <div>
-              <h1 id="home-title"><span>インドのヘナと</span><span>アーユルヴェーダのオイル</span></h1>
-              <p>
-                アートビーングは2003年からインドの産地に通い、髪と肌のケア用品を作っています。
-              </p>
-            </div>
-            <ul className="brand-doors">
-              <li>
-                <Link to="/products/maharani" className="brand-door">
-                  <img src={maharaniLogo} alt="マハラニ" width={718} height={381} />
-                  <span>ヘナ・ハーブシャンプー</span>
-                  <ArrowRight size={20} aria-hidden />
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/atharva" className="brand-door">
-                  <img src={atharvaLogo} alt="アタルバ" width={560} height={206} />
-                  <span>オイル・スキンケア</span>
-                  <ArrowRight size={20} aria-hidden />
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </section>
+        <HomeHero />
         <HomeColors />
+        <div className="shell home-brands">
+          <BrandPair />
+        </div>
         <nav className="home-cares shell" aria-labelledby="cares-title">
           <div className="quiet-heading">
             <h2 id="cares-title">用途から探す</h2>
@@ -160,15 +126,6 @@ function Home() {
                 私たちについて <ArrowRight size={17} />
               </Link>
             </div>
-            <figure className="origin-lead">
-              <img
-                src={fieldImage}
-                alt="ヘナ畑で葉を摘む人たち"
-                loading="lazy"
-                width={1600}
-                height={1067}
-              />
-            </figure>
             <ol className="origin-steps">
               {origin.map((step, index) => (
                 <Reveal key={step.text} tag="li" delay={index * 80}>
@@ -199,11 +156,24 @@ function HomeColors() {
   return (
     <section className="home-colors" aria-labelledby="colors-title">
       <div className="home-colors-inner shell">
-        <div className="home-colors-intro">
-          <h2 id="colors-title">仕上がりの色から選ぶ</h2>
-          <p>色は白髪に対する仕上がりのイメージです。</p>
+        <img
+          className="home-colors-hair"
+          src={hairImage}
+          srcSet={`${hairImageSmall} 600w, ${hairImage} 1200w`}
+          sizes="(max-width: 900px) 100vw, 30rem"
+          alt="長い黒髪の女性の後ろ姿"
+          loading="lazy"
+          width={1200}
+          height={1429}
+        />
+        <div className="home-colors-main">
+        <div className="home-colors-intro quiet-heading">
+          <div>
+            <h2 id="colors-title">仕上がりの色から選ぶ</h2>
+            <p>白髪を染めたときの目安で、髪によって変わります。</p>
+          </div>
           <Link to="/guide" hash="colors" className="quiet-link">
-            選び方 <ArrowRight size={17} />
+            色の選び方 <ArrowRight size={17} />
           </Link>
         </div>
         {/* 白い毛を実際に染めた束の写真を、色見本として1色ずつ並べる */}
@@ -231,6 +201,7 @@ function HomeColors() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );

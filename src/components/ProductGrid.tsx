@@ -27,7 +27,11 @@ export function ProductGrid({
               onClick={(event) => openProduct(product, event.currentTarget)}
             >
               <span className="product-tile-photo">
-                <ProductPhoto src={product.item.image ?? product.category.image} />
+                {product.item.pending ? (
+                  <span className="product-photo-pending">写真準備中</span>
+                ) : (
+                  <ProductPhoto src={product.item.image ?? product.category.image} />
+                )}
               </span>
               {showBrand && (
                 <span className={`product-tile-brand ${product.brand.key}`}>

@@ -5,6 +5,15 @@ import { ProductGrid } from "./ProductGrid";
 import { Breadcrumbs } from "./PageIntro";
 import { type Brand } from "@/data/products";
 import { filterProducts } from "@/data/catalog";
+import { BrandStory, brandStories } from "./BrandStory";
+import maharaniLogo from "@/assets/logo/maharani.svg";
+import atharvaLogo from "@/assets/logo/atharva.webp";
+
+// バナーに載せる本物のロゴ(データの側に置くと、内容チェックのスクリプトが画像を読めない)
+const logos = {
+  maharani: { src: maharaniLogo, width: 718, height: 381 },
+  atharva: { src: atharvaLogo, width: 560, height: 206 },
+};
 
 export function BrandCatalog({ brand, other }: { brand: Brand; other: Brand }) {
   const [query, setQuery] = useState("");
@@ -63,13 +72,37 @@ export function BrandCatalog({ brand, other }: { brand: Brand; other: Brand }) {
   }
   return (
     <main id="main-content" tabIndex={-1}>
-      <div className={`brand-index-title shell ${brand.key}`}>
+      <section className={`brand-banner ${brand.key}`}>
+        <img
+          className="brand-banner-photo"
+          src={brand.hero}
+          srcSet={`${brand.heroSmall} 1200w, ${brand.hero} 2400w`}
+          sizes="100vw"
+          alt={brand.heroAlt}
+          width={2400}
+          height={1600}
+          fetchPriority="high"
+        />
+        <div className="brand-banner-copy">
+          <h1>
+            <img
+              src={logos[brand.key].src}
+              alt={brand.name}
+              width={logos[brand.key].width}
+              height={logos[brand.key].height}
+            />
+          </h1>
+          <p className="brand-banner-catch">
+            <span>{brand.catch[0]}</span>
+            <span>{brand.catch[1]}</span>
+          </p>
+          <p className="brand-banner-sub">{brand.sub}</p>
+        </div>
+      </section>
+      <div className="brand-crumbs shell">
         <Breadcrumbs items={[{ label: "商品一覧", to: "/products" }, { label: brand.name }]} />
-        <h1>
-          {brand.name}
-          <span>{brand.reading}</span>
-        </h1>
       </div>
+      <BrandStory brand={brand.key} />
       <div id="collection" className="brand-collection shell">
         <div className="brand-collection-tools">
           <p role="status" aria-live="polite">
@@ -154,6 +187,7 @@ export function BrandCatalog({ brand, other }: { brand: Brand; other: Brand }) {
           </div>
         )}
       </div>
+      <p className="brand-note shell">{brandStories[brand.key].note}</p>
       <nav className="brand-switch-link shell" aria-label="ほかの商品を見る">
         <Link to="/products">すべての商品</Link>
         <Link to={other.path}>{other.name}の商品</Link>

@@ -5,7 +5,7 @@ export const details = {
     en: "STONE-GROUND HENNA",
     catch: "一枚の葉から、髪の美しさへ。",
     image: productImages["マハラニヘナ 石臼挽き"],
-    category: "ヘナ・植物のヘアカラー",
+    category: "ヘナ・植物の染毛料",
     description:
       "インド・ラジャスタン州ソジャットのヘナを、伝統の石臼で挽いた粉末。白髪をオレンジ系に染めながら、髪をすこやかに整えます。",
     shop: "https://maharani.jp/henna.html",
@@ -14,7 +14,7 @@ export const details = {
       ["原料", "ヘナの葉（ヘンナ）"],
       ["かたち", "お湯で溶いて使う粉末"],
       ["色の目安", "白髪がオレンジ〜赤褐色に"],
-      ["こんなケアに", "白髪染め・髪のトリートメント"],
+      ["こんなケアに", "白髪を染める・髪のお手入れ"],
     ],
     features: [
       {
@@ -27,7 +27,7 @@ export const details = {
       },
       {
         title: "収穫期に現地で確認",
-        text: "ヘナの収穫期に現地で原料や製造を確認。マハラニヘナ石臼挽きは、日本オーガニックコスメ協会の推奨品です。",
+        text: "ヘナの収穫期に現地で原料や製造を確認。マハラニヘナ石臼挽きは、日本オーガニックコスメ協会の推奨品に選ばれています。染まり方や肌への合い方には個人差があります。",
       },
     ],
     notes:
@@ -48,7 +48,7 @@ export const details = {
     en: "PURE INDIGO LEAF",
     catch: "ヘナに重ねる、深い色。",
     image: productImages["インディゴ"],
-    category: "ヘナ・植物のヘアカラー",
+    category: "ヘナ・植物の染毛料",
     description:
       "ナンバンアイの葉の粉末。ヘナで染めた後に重ねることで、オレンジの赤みを抑え、ブラウンから黒に近い色合いへと整えます。",
     shop: "https://maharani.jp/indigo.html",

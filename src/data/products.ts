@@ -18,8 +18,10 @@ import bodyScrubImg from "@/assets/product-bodyscrub.jpg";
 import skincareImg from "@/assets/product-skincare.jpg";
 import facepackImg from "@/assets/product-facepack.jpg";
 import pointCareImg from "@/assets/product-pointcare.jpg";
-import maharaniHero from "@/assets/product-henna.jpg";
-import atharvaHero from "@/assets/brand-atharva.jpg";
+import maharaniHero from "@/assets/photo/banner-maharani-2400.webp";
+import maharaniHeroSmall from "@/assets/photo/banner-maharani-1200.webp";
+import atharvaHero from "@/assets/photo/banner-atharva-2400.webp";
+import atharvaHeroSmall from "@/assets/photo/banner-atharva-1200.webp";
 
 export type DetailLink = "/products/henna" | "/products/indigo" | "/products/shampoo";
 
@@ -29,6 +31,8 @@ export type Item = {
   image?: string;
   to?: DetailLink;
   shopUrl?: string;
+  // 写真と公式ストアのページがまだ無い商品(2026-12-07 に仮置き)。写真の代わりに「写真準備中」を出し、リンクはストアのトップへ送る
+  pending?: boolean;
 };
 
 export type Category = {
@@ -56,6 +60,10 @@ export type Brand = {
   tagline: string;
   intro: string;
   hero: string;
+  heroSmall: string;
+  heroAlt: string;
+  catch: [string, string];
+  sub: string;
   accent: string;
   bg: string;
   groups: Group[];
@@ -70,6 +78,10 @@ export const maharani: Brand = {
   intro:
     "インドのヘナとハーブを、髪のお手入れに。産地の生産者とともに原料や製法に向き合う、アートビーングのヘアケアブランドです。",
   hero: maharaniHero,
+  heroSmall: maharaniHeroSmall,
+  heroAlt: "長い黒髪の女性の横顔",
+  catch: ["ヘナで染める", "ハーブで磨く"],
+  sub: "インドのヘナとハーブのヘアケア",
   accent: "text-terracotta",
   bg: "bg-terracotta-soft/25",
   groups: [
@@ -88,12 +100,12 @@ export const maharani: Brand = {
           items: [
             {
               name: "マハラニヘナ 石臼挽き",
-              desc: "石臼でゆっくり挽くことで葉の成分を損なわず、鮮度・粘り・染毛力に優れた看板商品。ヘナ歴の長い方にとくにおすすめです。",
+              desc: "石臼でゆっくり挽いて仕上げた、鮮度・粘り・染まりにこだわった看板商品。ヘナ歴の長い方にとくにおすすめです。",
               to: "/products/henna",
             },
             {
               name: "マハラニヘナ ファイン粉末",
-              desc: "きめ細かく純度が高く、なめらかなペーストに仕上がるためハケ塗りにも最適。塗布と洗い流しがしやすい一品です。",
+              desc: "きめ細かく、なめらかなペーストに仕上がるためハケ塗りにも向いています。塗布と洗い流しがしやすい一品です。",
             },
             {
               name: "マハラニヘナ (機械挽き)",
@@ -174,19 +186,19 @@ export const maharani: Brand = {
         {
           id: "kaorukami",
           ja: "ハーブシャンプー 香る髪 基本シリーズ",
-          intro: "化学界面活性剤・合成香料・防腐剤は一切不使用。洗いながら髪を整えます。",
+          intro: "合成界面活性剤・合成香料・防腐剤を配合していません。洗いながら髪を整えます。",
           image: shampooImg,
           accent: "text-leaf",
           bg: "bg-leaf-soft/40",
           items: [
             {
               name: "ハーブシャンプー 香る髪",
-              desc: "ヘナを配合し、ヘナとの相性が抜群のロングセラー。洗いながらトリートメント効果も得られます。",
+              desc: "ヘナを配合し、ヘナで染めている方に合う商品です。洗いながら髪をしなやかに整えます。",
               to: "/products/shampoo",
             },
             {
               name: "ハーブシャンプー 香る髪プラス",
-              desc: "香る髪のよさをそのままに、ヘナを抑え3種のハーブを加えてトリートメント力を高めた商品です。",
+              desc: "香る髪のよさをそのままに、ヘナを抑えて3種のハーブを配合。髪をしなやかに整える商品です。",
             },
             {
               name: "ハーブシャンプー 香る髪ベーシック",
@@ -212,7 +224,7 @@ export const maharani: Brand = {
             },
             {
               name: "香る髪花ブレンド",
-              desc: "イランイランの花の香りに包まれ、ハイビスカスが髪に潤いを与えるしっとりしなやかな仕上がりです。",
+              desc: "イランイランの花の香りに包まれ、保湿成分としてハイビスカスを配合。しっとりしなやかな仕上がりです。",
             },
           ],
         },
@@ -234,7 +246,7 @@ export const maharani: Brand = {
             },
             {
               name: "香る髪オイリースカルプ",
-              desc: "頭皮が脂っぽい方のために、天然の石鹸成分リタを配合。マッサージしながら洗うことで深いさっぱり感が得られます。",
+              desc: "頭皮が脂っぽい方のために、植物由来の洗浄成分リタを配合。マッサージしながら洗うことで、さっぱりとした洗い心地が得られます。",
             },
           ],
         },
@@ -252,7 +264,7 @@ export const maharani: Brand = {
             },
             {
               name: "ニュー香る髪",
-              desc: "シカカイを配合せず、香る髪と同様の仕上がりを目指したマイルドな新感覚のハーブシャンプーです。",
+              desc: "シカカイを配合せず、香る髪と同様の仕上がりを目指した、やわらかな洗い心地のハーブシャンプーです。",
             },
           ],
         },
@@ -316,11 +328,11 @@ export const maharani: Brand = {
           items: [
             {
               name: "マハラニ シカカイ",
-              desc: "天然の石鹸成分サポニンを含み、頭皮と髪を清浄に保ちながら、毛髪をしなやかに仕上げます。",
+              desc: "植物由来の洗浄成分サポニンを含んでいます。頭皮と髪を清浄に保ちながら、毛髪をしなやかに仕上げます。",
             },
             {
               name: "マハラニ アムラ",
-              desc: "髪にハリとコシを与えるハーブ。ボリュームが欲しい方や、頭皮と髪をすこやかに保ちたい方に。",
+              desc: "髪にハリとコシを与えるハーブ。頭皮と髪をすこやかに保ちたい方に。",
             },
             {
               name: "マハラニ カチュールスガンディ",
@@ -354,7 +366,7 @@ export const maharani: Brand = {
           items: [
             {
               name: "アタルバ 洗髪粉",
-              desc: "無農薬オレンジピール、シカカイ、アムラ、リタを独自に粉末化。髪はもちろん顔・体の洗浄にも使えます。",
+              desc: "農薬を使わずに育てたオレンジピール、シカカイ、アムラ、リタを独自に粉末化。髪はもちろん顔・体の洗浄にも使えます。",
             },
             {
               name: "マハラニ ムルタニミッティ",
@@ -365,7 +377,7 @@ export const maharani: Brand = {
         {
           id: "rose",
           ja: "無農薬栽培ローズ",
-          intro: "インドで無農薬栽培されたローザセンティフォリア。暮らしの中で多用途に。",
+          intro: "インドで農薬を使わずに栽培されたローザセンティフォリア。暮らしの中で多用途に。",
           image: roseImg,
           accent: "text-terracotta",
           bg: "bg-terracotta-soft/20",
@@ -415,18 +427,22 @@ export const atharva: Brand = {
   intro:
     "インドのアーユルヴェーダ製法を大切にしたオイル、クリーム、ハーブの粉末。髪から肌、からだまで、日々のお手入れに。",
   hero: atharvaHero,
+  heroSmall: atharvaHeroSmall,
+  heroAlt: "手のひらにのせたアタルバのフェイスクリーム",
+  catch: ["アーユルヴェーダの知恵を", "毎日のセルフケアに"],
+  sub: "インド・アタルバ社の髪と肌のケアをお届けします。",
   accent: "text-amber",
   bg: "bg-amber-soft/35",
   groups: [
     {
       id: "head",
       ja: "頭のケア",
-      lead: "頭皮と髪に。オイルでほぐし、粉末で洗う。",
+      lead: "頭皮と髪に。オイルでマッサージし、粉末で洗う。",
       categories: [
         {
           id: "head-oil",
           ja: "ヘッドマッサージオイル",
-          intro: "アーユルヴェーダ伝統のヘッドオイル。指の腹でゆっくりと頭皮をほぐします。",
+          intro: "アーユルヴェーダに古くから伝わるヘッドオイル。指の腹でゆっくりと頭皮をマッサージします。",
           image: headOilImg,
           accent: "text-amber",
           bg: "bg-amber-soft/35",
@@ -452,14 +468,14 @@ export const atharva: Brand = {
         {
           id: "head-powder",
           ja: "洗髪粉",
-          intro: "泡立たない粉末の洗髪。頭皮の余分な脂分だけを穏やかに落とします。",
+          intro: "泡立たない粉末の洗髪。頭皮の余分な脂分をすっきりと洗い上げます。",
           image: shampooSpecialImg,
           accent: "text-leaf",
           bg: "bg-sand/60",
           items: [
             {
               name: "アタルバ 洗髪粉",
-              desc: "無農薬オレンジピール、シカカイ、アムラ、リタを独自に粉末化。髪はもちろん顔・体の洗浄にも使えます。",
+              desc: "農薬を使わずに育てたオレンジピール、シカカイ、アムラ、リタを独自に粉末化。髪はもちろん顔・体の洗浄にも使えます。",
             },
           ],
         },
@@ -473,22 +489,22 @@ export const atharva: Brand = {
         {
           id: "body-oil",
           ja: "マッサージオイル",
-          intro: "体質や季節に合わせて選べる、伝統製法のマッサージオイル。",
+          intro: "季節や香りの好みに合わせて選べる、伝統製法のマッサージオイル。",
           image: oilsImg,
           accent: "text-amber",
           bg: "bg-amber-soft/35",
           items: [
             {
               name: "アタルバ CBLマッサージオイル",
-              desc: "サンダルウッドを配合した貴重なオイルで、全身マッサージ(アビヤンガ)に最適。吸収がよく保湿に優れます。",
+              desc: "サンダルウッドを配合した貴重なオイルで、全身マッサージ(アビヤンガ)におすすめです。肌になじみやすく、うるおいを保ちます。",
             },
             {
               name: "アタルバ セサミオイル",
-              desc: "自社農園で無農薬栽培したゴマをコールドプレスで抽出。アビヤンガのベースオイルにもおすすめです。",
+              desc: "自社農園で農薬を使わずに栽培したゴマをコールドプレスで抽出。アビヤンガのベースオイルにもおすすめです。",
             },
             {
               name: "アタルバ ニームオイル",
-              desc: "ニーム葉のエキスをゴマ油に抽出。強い玉ねぎ臭がなく匂いがマイルドで、スキンケアに最適です。",
+              desc: "ニーム葉のエキスをゴマ油に抽出。においが穏やかで、スキンケアに使いやすいオイルです。",
             },
             {
               name: "アタルバ ベビーオイル",
@@ -500,15 +516,15 @@ export const atharva: Brand = {
             },
             {
               name: "ピッタ・マッサージオイル",
-              desc: "ベチパー(インド名コス)の香りが心地よい、ピッタ体質の方のためのマッサージオイルです。",
+              desc: "アーユルヴェーダの考え方「ピッタ」にちなんで名づけた、ベチパー(インド名コス)の香りが心地よいマッサージオイルです。",
             },
             {
               name: "カファ・マッサージオイル",
-              desc: "カンファーの香りでさっぱりとした使用感に仕上げた、カファ体質の方向けのマッサージオイルです。",
+              desc: "アーユルヴェーダの考え方「カファ」にちなんで名づけた、カンファーの香りでさっぱりとした使用感のマッサージオイルです。",
             },
             {
               name: "ヴァータ・マッサージオイル",
-              desc: "レモングラスの香りが心地よく広がる、ヴァータ体質の方向けのマッサージオイルです。",
+              desc: "アーユルヴェーダの考え方「ヴァータ」にちなんで名づけた、レモングラスの香りが心地よく広がるマッサージオイルです。",
             },
           ],
         },
@@ -537,14 +553,14 @@ export const atharva: Brand = {
           id: "skin-cream",
           ja: "保湿クリーム",
           intro:
-            "ギーをベースに、アーユルヴェーダの植物成分をブレンド。化学的な保存料は一切不使用。",
+            "ギーをベースに、アーユルヴェーダに伝わる植物成分をブレンド。保存料を配合していません。",
           image: skincareImg,
           accent: "text-terracotta",
           bg: "bg-sand-deep/40",
           items: [
             {
               name: "アタルバ フェイスクリーム R",
-              desc: "良質なカシミール産サフランを配合し、ローズの香りで包み込む保湿クリーム。お顔の輝きを引き出します。",
+              desc: "良質なカシミール産サフランを配合し、ローズの香りで包み込む保湿クリーム。肌にうるおいとツヤを与えます。",
             },
             {
               name: "アタルバ フェイスクリーム K",
@@ -570,7 +586,7 @@ export const atharva: Brand = {
             },
             {
               name: "フェイスパック R",
-              desc: "無農薬栽培のローザセンティフォリアを主成分に、イェシティマドゥやアムラを配合した贅沢なローズパックです。",
+              desc: "農薬を使わずに栽培したローザセンティフォリアを主成分に、イェシティマドゥやアムラを配合した贅沢なローズパックです。",
             },
           ],
         },
@@ -596,6 +612,21 @@ export const atharva: Brand = {
             {
               name: "アタルバ スキンクリーム",
               desc: "乾燥しやすい口元や手足など、部分的な保湿に気軽に使えるデイリークリームです。",
+            },
+            {
+              name: "アタルバ アイクリーム",
+              desc: "バターエキスとミツロウに、シャタバリやカンゾウ根、ハッカ葉を合わせたクリーム。目もとにうるおいと清涼感を与えます。",
+              pending: true,
+            },
+            {
+              name: "アタルバ イヤーマッサージオイル",
+              desc: "ゴマ種子油をベースに、ニルグンディやヒマラヤスギなどを合わせたオイル。耳の穴には入れず、耳もとをやさしくマッサージします。",
+              pending: true,
+            },
+            {
+              name: "アタルバ フットマッサージグルタ",
+              desc: "ギー由来のバターエキスとミツロウに、カンゾウ根やカンフルを合わせたグルタ。一日体を支えた足裏に、じっくり塗り込みます。",
+              pending: true,
             },
           ],
         },
@@ -687,8 +718,8 @@ for (const brand of brands)
   for (const group of brand.groups)
     for (const category of group.categories)
       for (const item of category.items) {
-        const path = shopPaths[item.name];
-        if (!path) throw new Error(`Missing official product URL: ${item.name}`);
+        const path = item.pending ? "" : shopPaths[item.name];
+        if (path === undefined) throw new Error(`Missing official product URL: ${item.name}`);
         item.shopUrl = `https://maharani.jp/${path}`;
         item.image = productImages[item.name];
       }
