@@ -31,10 +31,11 @@ export const brandStories = {
       small: oilsSmall,
       alt: "木の台に並べたアタルバのオイル4本",
       title: "インド・アタルバ社のものづくり",
+      lead: "アタルバ社が大切にしているのは、純粋で質の高い素材を丁寧に育み、日々のケアに誠実に届けることです。",
       items: [
-        { title: "11代続く家系", body: "アタルバ社のルーツは、インドで11代続く家系です。" },
-        { title: "自社農園のハーブ", body: "農薬を使わず、自社農園でハーブを育てています。" },
-        { title: "ギール種の牛のミルク", body: "ギール種の牛のミルクから作るギーをベースに、クリームを作っています。" },
+        { title: "11代続くアーユルヴェーダの知恵", body: "アタルバ社のルーツは、インドで11代にわたり伝統的なアーユルヴェーダの知恵を受け継いできた家系にあります。" },
+        { title: "農薬を使わずに育てるハーブ", body: "ものづくりに用いるハーブは、自社農園で農薬を使わずに丁寧に育てることにこだわっています。" },
+        { title: "ギール種の牛のミルクから作るギー", body: "伝統的な環境で育つギール種の牛から得られるミルクにこだわっています。そのミルクから作るギーが、クリームのベースになります。" },
       ],
     },
     day: {
@@ -103,6 +104,7 @@ export function BrandStory({ brand }: { brand: keyof typeof brandStories }) {
         <div className="lp-story-inner shell">
           <div>
             <h2 id="lp-story-title">{c.story.title}</h2>
+            {"lead" in c.story && <p className="lp-story-lead">{c.story.lead}</p>}
             <dl>
               {c.story.items.map((item) => (
                 <div key={item.title}>

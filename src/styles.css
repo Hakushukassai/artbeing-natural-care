@@ -3708,6 +3708,7 @@
   white-space: pre-line;
 }
 .lp-intro p,
+.lp-story-lead,
 .lp-lineup p {
   margin-top: 1.25rem;
   line-height: 2.1;
