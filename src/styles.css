@@ -3940,7 +3940,7 @@
 .brand-banner.home .brand-banner-photo {
   object-position: 50% 30%;
 }
-.brand-banner.home + .home-colors {
+.home-colors {
   padding-top: var(--section-gap);
 }
 /* 色の段の写真: 頭から毛先までを縦長で見せる */

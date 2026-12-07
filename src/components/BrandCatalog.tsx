@@ -6,6 +6,7 @@ import { Breadcrumbs } from "./PageIntro";
 import { type Brand } from "@/data/products";
 import { filterProducts } from "@/data/catalog";
 import { BrandStory, brandStories } from "./BrandStory";
+import { HairColorPicker } from "./HairColorPicker";
 import maharaniLogo from "@/assets/logo/maharani.svg";
 import atharvaLogo from "@/assets/logo/atharva.webp";
 
@@ -103,6 +104,7 @@ export function BrandCatalog({ brand, other }: { brand: Brand; other: Brand }) {
         <Breadcrumbs items={[{ label: "商品一覧", to: "/products" }, { label: brand.name }]} />
       </div>
       <BrandStory brand={brand.key} />
+      {brand.key === "maharani" && <HairColorPicker />}
       <div id="collection" className="brand-collection shell">
         <div className="brand-collection-tools">
           <p role="status" aria-live="polite">

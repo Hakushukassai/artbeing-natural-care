@@ -112,10 +112,14 @@ if (siteUrl) {
     assert.match(html, /id="main-content"/, `${path}: keyboard skip target`);
     assert.doesNotMatch(html, /Lovable App|kusa &amp; mi|info@example\.com/);
     if (path === "/") {
-      // トップ：用途の入口4つ、髪色の見本6色、ヘナが届くまでの4枚
+      // トップ：ブランドの入口2つ、用途の入口4つ、ヘナが届くまでの4枚
+      assert.equal((html.match(/class="brand-entry (maharani|atharva)"/g) || []).length, 2, "/: brand entries");
       assert.equal((html.match(/class="care-tile"/g) || []).length, 4, "/: care entries");
-      assert.equal((html.match(/class="hair-swatch"/g) || []).length, 6, "/: hair color swatches");
       assert.equal((html.match(/class="origin-photo"/g) || []).length, 4, "/: origin photographs");
+    }
+    if (path === "/products/maharani") {
+      // 髪色の見本6色はマハラニのページに置く
+      assert.equal((html.match(/class="hair-swatch"/g) || []).length, 6, `${path}: hair color swatches`);
     }
     const expectedTiles = {
       "/products": 55,

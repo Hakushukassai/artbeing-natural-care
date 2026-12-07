@@ -5,9 +5,6 @@ import { Footer } from "@/components/Footer";
 import { BrandPair } from "@/components/BrandPair";
 import { HomeHero } from "@/components/HomeHero";
 import { Reveal } from "@/components/Reveal";
-import { useOpenProduct } from "@/components/ProductPanel";
-import { hairColors } from "@/data/hair-colors";
-import { catalogProducts, displayProductName } from "@/data/catalog";
 import { pageMeta } from "@/data/site";
 import careDye from "@/assets/photo/care-dye-1200.webp";
 import careDyeSmall from "@/assets/photo/care-dye-600.webp";
@@ -21,8 +18,6 @@ import farmImage from "@/assets/origin/farm.jpg";
 import buyingImage from "@/assets/origin/buying.jpg";
 import stoneMillImage from "@/assets/origin/stone-mill.jpg";
 import dyeTestImage from "@/assets/origin/dye-test.jpg";
-import hairImage from "@/assets/photo/home-hair-1200.webp";
-import hairImageSmall from "@/assets/photo/home-hair-600.webp";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -74,18 +69,12 @@ const origin = [
   { image: stoneMillImage, width: 700, height: 637, text: "石臼でゆっくり挽いて粉にします。" },
   { image: dyeTestImage, width: 700, height: 330, text: "髪の束を染めて色の出方を確かめます。" },
 ];
-const colorProducts = hairColors.map((color) => ({
-  color,
-  product: catalogProducts.find((product) => product.item.name === color.product)!,
-}));
-
 function Home() {
   return (
     <>
       <Header />
       <main id="main-content" tabIndex={-1}>
         <HomeHero />
-        <HomeColors />
         <div className="shell home-brands">
           <BrandPair />
         </div>
@@ -148,61 +137,5 @@ function Home() {
       </main>
       <Footer />
     </>
-  );
-}
-
-function HomeColors() {
-  const openProduct = useOpenProduct();
-  return (
-    <section className="home-colors" aria-labelledby="colors-title">
-      <div className="home-colors-inner shell">
-        <img
-          className="home-colors-hair"
-          src={hairImage}
-          srcSet={`${hairImageSmall} 600w, ${hairImage} 1200w`}
-          sizes="(max-width: 900px) 100vw, 30rem"
-          alt="長い黒髪の女性の後ろ姿"
-          loading="lazy"
-          width={1200}
-          height={1429}
-        />
-        <div className="home-colors-main">
-        <div className="home-colors-intro quiet-heading">
-          <div>
-            <h2 id="colors-title">仕上がりの色から選ぶ</h2>
-            <p>白髪を染めたときの目安で、髪によって変わります。</p>
-          </div>
-          <Link to="/guide" hash="colors" className="quiet-link">
-            色の選び方 <ArrowRight size={17} />
-          </Link>
-        </div>
-        {/* 白い毛を実際に染めた束の写真を、色見本として1色ずつ並べる */}
-        <ul className="hair-swatches">
-          {colorProducts.map(({ color, product }) => (
-            <li key={color.name}>
-              <button
-                aria-haspopup="dialog"
-                aria-label={`${color.name}（${product.item.name}）の詳細`}
-                onClick={(event) => openProduct(product, event.currentTarget)}
-              >
-                <img
-                  className="hair-swatch"
-                  src={color.photo}
-                  alt=""
-                  loading="lazy"
-                  width={100}
-                  height={125}
-                />
-                <span className="hair-swatch-name">{color.name}</span>
-                <span className="hair-swatch-product">
-                  {displayProductName(product.item.name).replace(/\s.*$/, "")}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        </div>
-      </div>
-    </section>
   );
 }
