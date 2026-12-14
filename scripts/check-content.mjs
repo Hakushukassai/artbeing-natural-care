@@ -113,7 +113,9 @@ if (siteUrl) {
     assert.doesNotMatch(html, /Lovable App|kusa &amp; mi|info@example\.com/);
     if (path === "/") {
       // トップ：ブランドの入口2つ、用途の入口4つ、ヘナが届くまでの4枚
-      assert.equal((html.match(/class="brand-entry (maharani|atharva)"/g) || []).length, 2, "/: brand entries");
+      assert.equal((html.match(/class="home-slide (maharani|atharva|gir|saffron|origin)"/g) || []).length, 5, "/: banner slides");
+      assert.equal((html.match(/class="product-rail shell (maharani|atharva)"/g) || []).length, 2, "/: product rails");
+      assert.equal((html.match(/class="product-tile"/g) || []).length, 16, "/: products in the rails");
       assert.equal((html.match(/class="care-tile"/g) || []).length, 4, "/: care entries");
       assert.equal((html.match(/class="origin-photo"/g) || []).length, 4, "/: origin photographs");
     }

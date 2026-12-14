@@ -3928,19 +3928,6 @@
 
 /* ───────── 2026-12-07 トップをブランドのページの調子にそろえる ─────────
    最初の画面はブランドのページと同じバナー。人物の写真は、顔が途中で切れない切り方にする。ロゴは大きく見せる */
-.brand-banner.home .brand-banner-catch {
-  margin-top: 0;
-  font-size: clamp(1.5rem, 0.8rem + 2vw, 2.75rem);
-  letter-spacing: 0.04em;
-}
-.brand-banner.home .brand-banner-sub {
-  max-width: 21em;
-  margin-top: 1.5rem;
-  word-break: auto-phrase;
-}
-.brand-banner.home .brand-banner-photo {
-  object-position: 50% 30%;
-}
 .home-colors {
   padding-top: var(--section-gap);
 }
@@ -3984,150 +3971,6 @@
     object-position: 50% 100%;
   }
 }
-/* トップの写真は横に送れるスライド(scroll-snap)。文字は左に置き、その側だけ暗くなじませて白にする */
-.home-slides {
-  position: relative;
-}
-.home-slides-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  touch-action: pan-x pan-y;
-  aspect-ratio: 3 / 2;
-}
-.home-slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
-.home-slide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.home-slides-controls,
-.home-slides-markers {
-  position: absolute;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-}
-/* 矢印は写真の左右の端に置き、マウスを載せたときとキーボードで選んだときだけ見せる。
-   指で操作する端末では出さない(横になぞって送れる) */
-.home-slides-controls {
-  inset: 0;
-  justify-content: space-between;
-  padding-inline: 1.25rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.brand-banner.home:hover .home-slides-controls,
-.home-slides-controls:focus-within {
-  opacity: 1;
-}
-@media (hover: none) {
-  .brand-banner.home:hover .home-slides-controls {
-    opacity: 0;
-  }
-}
-.home-slides-controls button {
-  display: grid;
-  place-items: center;
-  pointer-events: auto;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.9);
-  color: #2a2523;
-  touch-action: manipulation;
-  transition: background 0.2s;
-}
-.home-slides-controls button:hover {
-  background: #fff;
-}
-.home-slides-markers {
-  left: 20px;
-  bottom: 1.5rem;
-  gap: 0.25rem;
-}
-/* 点は小さく見せ、押せる範囲は 24px とる。今の1枚は色だけでなく長さでも示す */
-.home-slides-markers button {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  touch-action: manipulation;
-}
-.home-slides-markers button::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 0.6);
-  transition: width 0.25s, background 0.25s;
-}
-.home-slides-markers button[aria-current="true"] {
-  width: 2.25rem;
-}
-.home-slides-markers button[aria-current="true"]::before {
-  width: 1.75rem;
-  background: #fff;
-}
-.home-slides :focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px #2a2523;
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-slides-markers button::before,
-  .home-slides-controls,
-  .home-slides-controls button {
-    transition: none;
-  }
-}
-@media (min-width: 901px) {
-  .home-slides {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-  }
-  .home-slides-track {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  /* 写真を指やマウスで送れるよう、上に重なる色と文字はポインターを通す */
-  .brand-banner.home .brand-banner-copy {
-    pointer-events: none;
-  }
-  /* 暗いグラデーションは写真のすぐ上・矢印と点の下に重ねる(矢印まで暗くならないように) */
-  .brand-banner.home::before {
-    content: none;
-  }
-  .home-slides::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgb(18 16 14 / 0.64) 0%,
-      rgb(18 16 14 / 0.52) 30%,
-      rgb(18 16 14 / 0.22) 50%,
-      rgb(18 16 14 / 0) 68%
-    );
-  }
-  .brand-banner.home .brand-banner-copy {
-    color: #fff;
-  }
-  .home-slides-markers {
-    left: max(52px, calc((100vw - 1280px) / 2 - 4px));
-    bottom: 1.75rem;
-  }
-}
 /* 狭い幅の入口は、ロゴと矢印を1行に置き、説明はその下の行に送る(説明が1字だけ折り返さないように) */
 @media (max-width: 760px) {
   .brand-entry-body {
@@ -4140,5 +3983,377 @@
   .brand-entry-body > span {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+/* ───────── 2026-12-14 トップの組み直し ─────────
+   バナーにマハラニ・アタルバ・産地を入れ、その下に商品を横に送る列を置く(ユーザーの案) */
+.home-hero {
+  position: relative;
+}
+.home-slides-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.home-slide {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 100%;
+  display: grid;
+  align-items: center;
+  min-height: clamp(26rem, 42.86vw, 44rem);
+  overflow: clip;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: #e6e4e2;
+}
+.home-slide-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+/* マハラニは人が写真の中ほどにいるので、写真を大きくして人を右へ寄せ、左に文字の場所を作る */
+.home-slide.maharani .home-slide-photo {
+  width: 130%;
+  object-position: 50% 8%;
+}
+/* アタルバは瓶と手が右半分に来るよう、写真を大きくする */
+.home-slide.atharva .home-slide-photo {
+  width: 126%;
+  object-position: 50% 58%;
+}
+.home-slide.origin .home-slide-photo {
+  object-position: 50% 58%;
+}
+.home-slide.gir .home-slide-photo {
+  object-position: 50% 20%;
+}
+/* 文字の側だけ写真をなじませる。境界線は作らない。マハラニは明るい幕なので明るく、ほかは暗くして白い文字にする */
+.home-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(18 16 14 / 0.66) 0%,
+    rgb(18 16 14 / 0.54) 28%,
+    rgb(18 16 14 / 0.24) 50%,
+    rgb(18 16 14 / 0) 70%
+  );
+}
+.home-slide.maharani::before {
+  background: linear-gradient(90deg, rgb(247 245 242 / 0.86) 0%, rgb(247 245 242 / 0.6) 32%, rgb(247 245 242 / 0) 56%);
+}
+.home-slide-copy {
+  padding-inline: max(56px, calc((100vw - 1280px) / 2));
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+  color: #fff;
+}
+.home-slide.maharani .home-slide-copy {
+  color: inherit;
+}
+.home-slide-catch {
+  font-size: clamp(1.5rem, 0.8rem + 2.1vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.05em;
+}
+.home-slide-catch.large {
+  font-size: clamp(1.75rem, 0.9rem + 2.9vw, 3.5rem);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.home-slide-catch span {
+  display: block;
+  white-space: nowrap;
+}
+.home-brand-line {
+  margin-top: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+.home-slide-sub {
+  max-width: 25em;
+  margin-top: 1rem;
+  line-height: 2;
+  text-wrap: pretty;
+}
+.home-slide-catch + .home-slide-sub {
+  margin-top: 1.25rem;
+}
+.home-slide-logo {
+  display: block;
+  width: auto;
+  height: clamp(3.25rem, 1.8rem + 4vw, 6.25rem);
+  margin-bottom: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  /* 暗くなじませた写真の上なので、ロゴを白にする */
+  filter: brightness(0) invert(1);
+}
+.home-slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 44px;
+  margin-top: clamp(1.25rem, 0.9rem + 1.2vw, 2.25rem);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 0.5em;
+  text-decoration-thickness: 1px;
+}
+.home-slide-link svg {
+  transition: transform 0.3s var(--ease);
+}
+.home-slide-link:hover svg {
+  transform: translateX(4px);
+}
+/* 矢印は左右の端に置き、マウスを載せたときとキーボードで選んだときだけ見せる。指で操作する端末では出さない */
+.home-slides-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(26rem, 42.86vw, 44rem);
+  padding-inline: 1.25rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.home-hero:hover .home-slides-controls,
+.home-slides-controls:focus-within {
+  opacity: 1;
+}
+@media (hover: none) {
+  .home-hero:hover .home-slides-controls {
+    opacity: 0;
+  }
+}
+.home-slides-controls button,
+.product-rail-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #2a2523;
+  touch-action: manipulation;
+}
+.home-slides-controls button {
+  pointer-events: auto;
+  box-shadow: 0 1px 8px rgb(0 0 0 / 0.16);
+}
+/* 点はバナーの下に置く(明るい写真の上でも見えるように)。今の1枚は色だけでなく長さでも示す */
+.home-slides-markers {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+.home-slides-markers button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  touch-action: manipulation;
+}
+.home-slides-markers button::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: #b9b3ae;
+  transition: width 0.25s, background 0.25s;
+}
+.home-slides-markers button[aria-current="true"] {
+  width: 2.25rem;
+}
+.home-slides-markers button[aria-current="true"]::before {
+  width: 1.75rem;
+  background: #2a2523;
+}
+.home-hero :focus-visible {
+  outline: 2px solid #2a2523;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* 商品を横に送る列 */
+.product-rail {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+}
+.product-rail-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 1rem + 1.6vw, 2.75rem);
+}
+.product-rail-head h2 img {
+  display: block;
+  width: auto;
+  height: clamp(3.75rem, 2.6rem + 3.4vw, 6rem);
+}
+.product-rail.atharva .product-rail-head h2 img {
+  height: clamp(2.5rem, 1.8rem + 2.2vw, 4rem);
+}
+.product-rail-head p {
+  margin-right: auto;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+.product-rail-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.product-rail-controls button {
+  border: 1px solid #d8d3ce;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.product-rail-controls button:hover:not(:disabled) {
+  border-color: #2a2523;
+}
+.product-rail-controls button:disabled {
+  opacity: 0.35;
+}
+.product-rail-track {
+  --rail-gap: clamp(0.875rem, 0.4rem + 1.4vw, 1.875rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.product-rail-track .product-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--rail-gap) * 3) / 4);
+  gap: var(--rail-gap);
+}
+.product-rail-track .product-tile {
+  scroll-snap-align: start;
+}
+.product-rail-track:focus-visible {
+  outline: 2px solid #2a2523;
+  outline-offset: 4px;
+}
+.home-cares {
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+}
+.care-tile img {
+  aspect-ratio: 1 / 1;
+}
+.home-concept {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  margin-block: var(--section-gap);
+}
+.home-concept h2 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+/* 見出しは、意味の切れ目でだけ折り返す */
+.home-concept h2 span {
+  display: inline-block;
+}
+.home-concept p {
+  line-height: 2.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-slides-markers button::before,
+  .home-slides-controls,
+  .home-slide-link svg {
+    transition: none;
+  }
+}
+@media (max-width: 1100px) {
+  .product-rail-track .product-grid {
+    grid-auto-columns: calc((100% - var(--rail-gap) * 2) / 3.2);
+  }
+}
+@media (max-width: 900px) {
+  /* 狭い幅では写真を上、文字を下に分ける */
+  .home-slide {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+  .home-slide::before {
+    content: none;
+  }
+  .home-slide-photo,
+  .home-slide.maharani .home-slide-photo,
+  .home-slide.atharva .home-slide-photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .home-slide.maharani .home-slide-photo {
+    object-position: 50% 50%;
+  }
+  /* アタルバの写真は上の端に口元だけが写るので、上を切って手元とクリームだけを見せる */
+  .home-slide.atharva .home-slide-photo {
+    object-position: 50% 100%;
+    aspect-ratio: 2 / 1;
+  }
+  .home-slide-copy {
+    padding: 1.5rem 20px 0.25rem;
+    color: inherit;
+  }
+  .home-slide-logo {
+    filter: none;
+  }
+  /* 狭い幅でも見出しが1行に収まる大きさにする */
+  .home-slide-catch {
+    font-size: clamp(1.25rem, 0.6rem + 3.6vw, 2.25rem);
+  }
+  .home-slide-catch.large {
+    font-size: clamp(1.375rem, 0.6rem + 4.4vw, 2.5rem);
+  }
+  .home-slides-controls {
+    display: none;
+  }
+  .home-concept {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .product-rail-head {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .product-rail-head h2 {
+    width: 100%;
+  }
+  .product-rail-controls {
+    display: none;
+  }
+  /* 列は画面の右端まで伸ばし、次の商品を少し見せて、横に送れることが分かるようにする */
+  .product-rail-track {
+    --rail-bleed: calc(50vw - 50%);
+    margin-inline: calc(var(--rail-bleed) * -1);
+    padding-inline: var(--rail-bleed);
+    /* scroll-padding の % は列そのものの幅を指すので、本文の左右の余白(20px)をそのまま書く */
+    scroll-padding-inline: 20px;
+  }
+  .product-rail-track .product-grid {
+    grid-auto-columns: 42%;
   }
 }

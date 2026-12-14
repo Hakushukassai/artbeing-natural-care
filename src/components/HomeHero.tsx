@@ -1,28 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import fieldImage from "@/assets/origin/field.jpg";
 import saffronImage from "@/assets/photo/home-saffron-950.webp";
 import girImage from "@/assets/photo/home-gir-1200.webp";
+import atharvaLogo from "@/assets/logo/atharva.webp";
+import { atharva, maharani } from "@/data/products";
 
-// トップの最初の画面。写真は横に送れるスライドで、数秒ごとに次へ進む(2026-12-07 ユーザーの決めごと)。
-// 写真はインドの畑の風景だけにして、商品や人物の写真は置かない。どの写真も全面に敷き、
-// 元が小さい写真は拡大して埋める(地を塗って埋めない)。
+// トップの最初の画面。横に送れるバナーで、数秒ごとに次へ進む。
+// 2026-12-14 にユーザーの案で、1枚目をマハラニ・2枚目をアタルバ・3枚目を産地にして、それぞれのページへ進めるようにした
+// (それまでは「インドの風景だけ」だった)。写真はブランドのページのバナーと同じものを使う。
 // 土台はブラウザの横スクロールと scroll-snap。指でもキーボードでも送れて、矢印と点はそこへスクロールさせるだけにする
-const slides: {
-  src: string;
-  srcSet?: string;
-  alt: string;
-  width: number;
-  height: number;
-  position: string;
-}[] = [
-  { src: fieldImage, alt: "インドのヘナ畑で葉を摘む人たち", width: 1600, height: 1066, position: "50% 58%" },
-  // 公式サイト(maharani.jp/facecream.html)の写真。上に入っていた文字の帯を切り落とし、
-  // 牛の顔が見出しに重ならないよう左右を反転している
-  { src: girImage, alt: "アタルバの牛舎にいるギール種の牛", width: 1200, height: 632, position: "50% 20%" },
-  // 公式サイト(同じページ)のサフランの写真。左に入っていた縦書きの文字の部分を切り落としている
-  { src: saffronImage, alt: "赤いめしべがのぞくサフランの花", width: 950, height: 800, position: "50% 50%" },
-];
+const slides = [
+  { key: "maharani", src: maharani.hero, srcSet: `${maharani.heroSmall} 1200w, ${maharani.hero} 2400w`, alt: maharani.heroAlt, width: 2400, height: 1600 },
+  { key: "atharva", src: atharva.hero, srcSet: `${atharva.heroSmall} 1200w, ${atharva.hero} 2400w`, alt: atharva.heroAlt, width: 2400, height: 1600 },
+  // 公式サイト(maharani.jp/facecream.html)の写真。牛は、顔が文字に重ならないよう左右を反転している。
+  // サフランは、左に入っていた縦書きの文字の部分を切り落としている
+  { key: "gir", src: girImage, srcSet: undefined, alt: "アタルバの牛舎にいるギール種の牛", width: 1200, height: 632 },
+  { key: "saffron", src: saffronImage, srcSet: undefined, alt: "赤いめしべがのぞくサフランの花", width: 950, height: 800 },
+  { key: "origin", src: fieldImage, srcSet: undefined, alt: "インドのヘナ畑で葉を摘む人たち", width: 1600, height: 1066 },
+] as const;
 const INTERVAL = 6000;
 
 export function HomeHero() {
@@ -100,7 +97,7 @@ export function HomeHero() {
 
   return (
     <section
-      className="brand-banner home"
+      className="home-hero"
       aria-roledescription="carousel"
       aria-labelledby="home-title"
       onPointerEnter={() => (held.current = true)}
@@ -108,60 +105,117 @@ export function HomeHero() {
       onFocus={() => (held.current = true)}
       onBlur={() => (held.current = false)}
     >
-      <div className="home-slides">
-        <div className="home-slides-controls">
-          <button type="button" aria-label="前の写真" onClick={() => goTo(currentRef.current - 1)}>
-            <ChevronLeft size={20} aria-hidden />
-          </button>
-          <button type="button" aria-label="次の写真" onClick={() => goTo(currentRef.current + 1)}>
-            <ChevronRight size={20} aria-hidden />
-          </button>
-        </div>
-        <div className="home-slides-track" ref={track} tabIndex={0} role="group" aria-label="写真">
-          {slides.map((slide, index) => (
-            <div
-              key={slide.src}
-              className="home-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${slides.length}枚のうち${index + 1}枚目`}
-            >
-              <img
-                src={slide.src}
-                srcSet={slide.srcSet}
-                sizes="100vw"
-                alt={slide.alt}
-                width={slide.width}
-                height={slide.height}
-                style={{ objectPosition: slide.position }}
-                loading={index === 0 ? undefined : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="home-slides-markers">
-          {slides.map((slide, index) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`${index + 1}枚目の写真`}
-              aria-current={index === current ? "true" : undefined}
-              onClick={() => goTo(index)}
+      <div className="home-slides-controls">
+        <button type="button" aria-label="前のバナー" onClick={() => goTo(currentRef.current - 1)}>
+          <ChevronLeft size={20} aria-hidden />
+        </button>
+        <button type="button" aria-label="次のバナー" onClick={() => goTo(currentRef.current + 1)}>
+          <ChevronRight size={20} aria-hidden />
+        </button>
+      </div>
+      <div className="home-slides-track" ref={track} tabIndex={0} role="group" aria-label="バナー">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.key}
+            className={`home-slide ${slide.key}`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${slides.length}枚のうち${index + 1}枚目`}
+          >
+            <img
+              className="home-slide-photo"
+              src={slide.src}
+              srcSet={slide.srcSet}
+              sizes="(max-width: 900px) 100vw, 126vw"
+              alt={slide.alt}
+              width={slide.width}
+              height={slide.height}
+              loading={index === 0 ? undefined : "lazy"}
+              fetchPriority={index === 0 ? "high" : undefined}
             />
-          ))}
-        </div>
-        <p className="sr-only" role="status" aria-live="polite">
-          {status}
-        </p>
+            <div className="home-slide-copy">
+              {slide.key === "maharani" && (
+                <>
+                  {/* 文は 2026-12-14 にユーザーから届いた原稿のまま */}
+                  <h1 id="home-title" className="home-slide-catch large">
+                    <span>混じりけのない自然を、</span>
+                    <span>そのまま髪と肌へ。</span>
+                  </h1>
+                  <p className="home-brand-line" lang="en">
+                    MAHARANI HENNA &amp; ATHARVA
+                  </p>
+                  <p className="home-slide-sub">
+                    農薬不使用・化学薬品ゼロ。インドの伝統製法と石臼挽きが叶える、純度100%のオーガニックケア。
+                  </p>
+                  <Link to="/products/maharani" className="home-slide-link">
+                    マハラニを見る <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </>
+              )}
+              {slide.key === "atharva" && (
+                <>
+                  <img className="home-slide-logo" src={atharvaLogo} alt="アタルバ" width={560} height={206} />
+                  <p className="home-slide-catch">
+                    <span>{atharva.catch[0]}</span>
+                    <span>{atharva.catch[1]}</span>
+                  </p>
+                  <p className="home-slide-sub">{atharva.sub}</p>
+                  <Link to="/products/atharva" className="home-slide-link">
+                    アタルバを見る <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </>
+              )}
+              {slide.key === "gir" && (
+                <>
+                  <p className="home-slide-catch">
+                    <span>ギール種の牛の</span>
+                    <span>ミルクから作るギー</span>
+                  </p>
+                  <p className="home-slide-sub">そのギーが、アタルバのクリームのベースになります。</p>
+                  <Link to="/products/atharva" className="home-slide-link">
+                    アタルバを見る <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </>
+              )}
+              {slide.key === "saffron" && (
+                <>
+                  <p className="home-slide-catch">
+                    <span>肌のケア</span>
+                  </p>
+                  <Link to="/products/atharva" hash="skin" className="home-slide-link">
+                    フェイスクリームを見る <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </>
+              )}
+              {slide.key === "origin" && (
+                <>
+                  <p className="home-slide-catch">
+                    <span>ヘナが届くまで</span>
+                  </p>
+                  <p className="home-slide-sub">2003年からインドの産地に通い、髪と肌のケア用品を作っています。</p>
+                  <Link to="/about" className="home-slide-link">
+                    私たちについて <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="brand-banner-copy">
-        <h1 id="home-title" className="brand-banner-catch">
-          <span>インドのヘナと</span>
-          <span>アーユルヴェーダのオイル</span>
-        </h1>
-        <p className="brand-banner-sub">2003年からインドの産地に通い、髪と肌のケア用品を作っています。</p>
+      <div className="home-slides-markers">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.key}
+            type="button"
+            aria-label={`${index + 1}枚目のバナー`}
+            aria-current={index === current ? "true" : undefined}
+            onClick={() => goTo(index)}
+          />
+        ))}
       </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {status}
+      </p>
     </section>
   );
 }
